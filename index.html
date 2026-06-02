@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Bebês</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- O script principal do aplicativo será carregado aqui -->
+</head>
+<body>
+    <header>
+        <h1>Registro de Bebês</h1>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-button active" data-tab="gerenciar-bebes">Gerenciar Bebês</button>
+        <button class="tab-button" data-tab="registro-diario">Registro Diário</button>
+        <button class="tab-button" data-tab="observacoes">Observações</button>
+        <button class="tab-button" data-tab="relatorio">Relatório</button>
+    </nav>
+
+    <main class="tab-content">
+        <!-- Aba Gerenciar Bebês -->
+        <section id="gerenciar-bebes" class="tab-pane active">
+            <h2>Gerenciar Bebês</h2>
+            <form id="form-bebe">
+                <label for="nome-bebe">Nome do Bebê:</label>
+                <input type="text" id="nome-bebe" required>
+
+                <label for="data-nascimento">Data de Nascimento (AAAA-MM-DD):</label>
+                <input type="date" id="data-nascimento" required>
+
+                <button type="submit" id="adicionar-bebe-btn">Adicionar Bebê</button>
+                <button type="button" id="atualizar-bebe-btn" style="display:none;">Atualizar Bebê</button>
+                <button type="button" id="excluir-bebe-btn" style="display:none;">Excluir Bebê</button>
+            </form>
+
+            <h3>Lista de Bebês</h3>
+            <ul id="lista-bebes">
+                <!-- Bebês serão listados aqui pelo JavaScript -->
+            </ul>
+        </section>
+
+        <!-- Aba Registro Diário -->
+        <section id="registro-diario" class="tab-pane">
+            <h2>Registro Diário</h2>
+            <form id="form-registro-diario">
+                <label for="select-bebe-diario">Bebê:</label>
+                <select id="select-bebe-diario" required>
+                    <option value="">Selecione um bebê</option>
+                </select>
+
+                <label for="data-registro">Data (AAAA-MM-DD):</label>
+                <input type="date" id="data-registro" required>
+
+                <label>
+                    <input type="checkbox" id="presente-diario"> Presente
+                </label>
+
+                <label for="desenvolvimento-motor">Desenvolvimento Motor:</label>
+                <textarea id="desenvolvimento-motor"></textarea>
+
+                <label for="desenvolvimento-cognitivo">Desenvolvimento Cognitivo:</label>
+                <textarea id="desenvolvimento-cognitivo"></textarea>
+
+                <label for="desenvolvimento-emocional">Desenvolvimento Emocional:</label>
+                <textarea id="desenvolvimento-emocional"></textarea>
+
+                <label for="comportamento">Comportamento:</label>
+                <textarea id="comportamento"></textarea>
+
+                <label for="alimentacao">Alimentação:</label>
+                <textarea id="alimentacao"></textarea>
+
+                <label for="sono">Sono:</label>
+                <textarea id="sono"></textarea>
+
+                <button type="submit">Registrar Diário</button>
+            </form>
+        </section>
+
+        <!-- Aba Observações -->
+        <section id="observacoes" class="tab-pane">
+            <h2>Observações</h2>
+            <form id="form-observacoes">
+                <label for="select-bebe-observacao">Bebê:</label>
+                <select id="select-bebe-observacao" required>
+                    <option value="">Selecione um bebê</option>
+                </select>
+
+                <label for="data-observacao">Data (AAAA-MM-DD):</label>
+                <input type="date" id="data-observacao" required>
+
+                <label for="texto-observacao">Observação:</label>
+                <textarea id="texto-observacao" rows="5" required></textarea>
+
+                <button type="submit">Salvar Observação</button>
+            </form>
+        </section>
+
+        <!-- Aba Relatório -->
+        <section id="relatorio" class="tab-pane">
+            <h2>Relatório Descritivo Individual</h2>
+            <form id="form-relatorio">
+                <label for="select-bebe-relatorio">Bebê:</label>
+                <select id="select-bebe-relatorio" required>
+                    <option value="">Selecione um bebê</option>
+                </select>
+                <button type="submit">Gerar Relatório</button>
+            </form>
+            <h3>Relatório Gerado:</h3>
+            <pre id="relatorio-output"></pre>
+        </section>
+    </main>
+
+    <!-- O script principal do aplicativo será carregado aqui -->
+    <script src="app.js"></script>
+    <!-- O service worker (script.js) pode ser registrado aqui ou em app.js -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/-MeuAppBebes/script.js') // Ajuste o caminho se necessário
+                    .then(registration => {
+                        console.log('ServiceWorker registered: ', registration);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
